@@ -1,6 +1,6 @@
 use std::error::Error;
 
-#[derive(serde::Deserialize, )]
+#[derive(serde::Deserialize)]
 pub struct Example {
     pub input: String,
     pub expect_a: usize,
@@ -29,6 +29,5 @@ mod tests {
         }
         let ex = ex.unwrap();
         assert_eq!(ex.expect_a, 186276);
-
     }
 }

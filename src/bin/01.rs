@@ -1,10 +1,10 @@
 use std::{collections::HashMap, fs};
 
-fn solve(file_contents: &str) -> (usize,usize) {
+fn solve(file_contents: &str) -> (usize, usize) {
     let mut counts: HashMap<usize, usize> = HashMap::new();
     let values: Vec<usize> = file_contents
         .lines()
-        .map(|x| {x.parse().expect("string parsing error in file")})
+        .map(|x| x.parse().expect("string parsing error in file"))
         .collect();
 
     for value in values {
@@ -41,15 +41,14 @@ fn main() {
 mod tests {
     use aoc_2026::Example;
 
-use crate::solve;
+    use crate::solve;
 
     #[test]
-    fn example(){
+    fn example() {
         let fname = "examples/01.toml";
         let example = Example::try_from_file(fname).unwrap();
         let res = solve(&example.input);
         assert_eq!(res.0, example.expect_a);
         assert_eq!(res.1, example.expect_b);
-        
     }
 }
