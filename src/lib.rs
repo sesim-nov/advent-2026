@@ -1,14 +1,14 @@
 use std::error::Error;
 
 #[derive(serde::Deserialize, )]
-struct Example {
-    input: String,
-    expect_a: usize,
-    expect_b: usize,
+pub struct Example {
+    pub input: String,
+    pub expect_a: usize,
+    pub expect_b: usize,
 }
 
 impl Example {
-    fn try_from_file(fname: &str) -> Result<Self, Box<dyn Error>> {
+    pub fn try_from_file(fname: &str) -> Result<Self, Box<dyn Error>> {
         let file = std::fs::read_to_string(fname)?;
         let out: Self = toml::from_str(&file)?;
         Ok(out)
