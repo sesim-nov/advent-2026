@@ -1,0 +1,3 @@
+input = "roygbv"
+expect_a = 11
+expect_b = 1
