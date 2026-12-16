@@ -74,7 +74,6 @@ fn solve_02(input: &str) -> i32 {
         .collect();
     waypoints.sort();
     let next_inp: String = waypoints.into_iter().map(|x| char::from(x)).collect();
-    println!("{}", next_inp);
     solve_01(&next_inp)
 }
 
