@@ -21,11 +21,11 @@ impl TreeMap {
                 .filter(|(x_2, y_2)| *x_2 == *x && *y_2 != *y)
                 .cloned()
                 .collect();
-            for (_x_2,y_2) in same_row {
+            for (_x_2, y_2) in same_row {
                 let delta_y = y_2 - y;
                 let other_rows = [x + delta_y, x - delta_y];
                 for x_new in other_rows {
-                    if [(x_new, *y), (x_new, y_2)].iter().all(|x| self.contains(x)){
+                    if [(x_new, *y), (x_new, y_2)].iter().all(|x| self.contains(x)) {
                         total_squares += 1;
                     };
                 }
@@ -36,7 +36,7 @@ impl TreeMap {
     fn find_all_squares(&self) -> i32 {
         let mut total_squares = 0;
         for (x, y) in self.trees.iter() {
-            for (x_2,y_2) in self.trees.iter() {
+            for (x_2, y_2) in self.trees.iter() {
                 let delta_y = y_2 - y;
                 let delta_x = x_2 - x;
                 if delta_y == 0 && delta_x == 0 {
@@ -47,7 +47,7 @@ impl TreeMap {
                     let other_corners = [(x, y), (x_2, y_2)].map(|(x_old, y_old)| {
                         (x_old + (coeff * delta_y), y_old - (coeff * delta_x))
                     });
-                    if other_corners.iter().all(|x| self.contains(x)){
+                    if other_corners.iter().all(|x| self.contains(x)) {
                         total_squares += 1;
                     };
                 }
@@ -103,7 +103,7 @@ impl std::fmt::Display for ParseTreesError {
     }
 }
 
-impl Error for ParseTreesError{}
+impl Error for ParseTreesError {}
 
 fn solve_01(input: &str) -> Result<i32, Box<dyn Error>> {
     let trees = TreeMap::from_str(input)?;
@@ -123,7 +123,7 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use std::{str::FromStr};
+    use std::str::FromStr;
 
     use aoc_2026::Example;
 
@@ -141,7 +141,7 @@ mod tests {
     #[test]
     fn test_01() {
         let example = Example::try_from_file("examples/03.toml").unwrap();
-        assert_eq!(solve_01(&example.input).unwrap(),example.expect_a as i32);
+        assert_eq!(solve_01(&example.input).unwrap(), example.expect_a as i32);
     }
     #[test]
     fn test_02() {
@@ -153,7 +153,7 @@ mod tests {
         ];
         for fname in fnames {
             let example = Example::try_from_file(fname).unwrap();
-            assert_eq!(solve_02(&example.input).unwrap(),example.expect_b as i32);
+            assert_eq!(solve_02(&example.input).unwrap(), example.expect_b as i32);
         }
     }
 }
