@@ -89,7 +89,10 @@ impl FromStr for ReplaceOperaton {
             .ok_or("Parse char as i32 error")?
             .try_into()
             .unwrap();
-        Ok(Self{repl_from: first, repl_to:last})
+        Ok(Self {
+            repl_from: first,
+            repl_to: last,
+        })
     }
 }
 
@@ -110,7 +113,7 @@ impl CalcOperation for ReplaceOperaton {
 
 struct OctOperation;
 
-impl FromStr for OctOperation{
+impl FromStr for OctOperation {
     type Err = String;
     fn from_str(_s: &str) -> Result<Self, Self::Err> {
         Ok(Self)
@@ -149,7 +152,7 @@ enum Operations {
 }
 
 impl Operations {
-    fn calc(&self, other: i32) -> i32{
+    fn calc(&self, other: i32) -> i32 {
         match self {
             Operations::Append(x) => x.calc(other),
             Operations::Bksp(x) => x.calc(other),
@@ -178,11 +181,11 @@ fn solve_01(inp: &str) -> usize {
     let split = inp.split_whitespace();
     let operators: Vec<_> = split.map(|x| parse_operator(x).unwrap()).collect();
     let mut answers: HashSet<i32> = HashSet::new();
-    for i in 0..operators.len(){
+    for i in 0..operators.len() {
         let mut ans = 0;
         ans = operators[i].calc(ans);
         answers.insert(ans);
-        for j in 0..operators.len(){
+        for j in 0..operators.len() {
             let mut ans = 0;
             ans = operators[i].calc(ans);
             ans = operators[j].calc(ans);
@@ -223,14 +226,20 @@ mod tests {
     fn test_parse() {
         let a = "[3]";
         let b = parse_operator(a).unwrap();
-        assert!(matches!(b, Operations::Append(AppendOperation { append_value: 3 })));
+        assert!(matches!(
+            b,
+            Operations::Append(AppendOperation { append_value: 3 })
+        ));
     }
 
     #[test]
     fn test_specific_value() {
-        let a = AppendOperation{append_value: 9};
-        let b = MultOperation{mult_value: 9};
-        let c = ReplaceOperaton {repl_from: 1, repl_to: 9};
+        let a = AppendOperation { append_value: 9 };
+        let b = MultOperation { mult_value: 9 };
+        let c = ReplaceOperaton {
+            repl_from: 1,
+            repl_to: 9,
+        };
         let mut ans = 0;
         ans = a.calc(ans);
         ans = b.calc(ans);
