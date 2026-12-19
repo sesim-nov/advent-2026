@@ -9,8 +9,9 @@ fn find_shortest_command(inp: &str) -> usize {
     let max_k = inp.len();
     let mut k = 1;
     while k < max_k {
-        let mod_constr: HashSet<(usize, char)> = constraints.iter().map(|(i,c)| (i % k, *c)).collect();
-        let keys: HashSet<usize> = mod_constr.iter().map(|(i,_c)| *i).collect();
+        let mod_constr: HashSet<(usize, char)> =
+            constraints.iter().map(|(i, c)| (i % k, *c)).collect();
+        let keys: HashSet<usize> = mod_constr.iter().map(|(i, _c)| *i).collect();
         if keys.len() == mod_constr.len() {
             break;
         }
@@ -21,10 +22,7 @@ fn find_shortest_command(inp: &str) -> usize {
 }
 
 fn solve_01(input: &str) -> usize {
-    input
-        .lines()
-        .map(|line| find_shortest_command(line))
-        .sum()
+    input.lines().map(|line| find_shortest_command(line)).sum()
 }
 fn main() {
     let input = std::fs::read_to_string("inputs/04.inp").unwrap();
@@ -33,17 +31,15 @@ fn main() {
 }
 
 #[cfg(test)]
-mod tests{
+mod tests {
     use aoc_2026::Example;
 
     use crate::*;
 
     #[test]
     fn test_solve_01() {
-        let fnames = [
-            "examples/04.toml",
-        ];
-        for fname in fnames{
+        let fnames = ["examples/04.toml"];
+        for fname in fnames {
             let example = Example::try_from_file(fname).unwrap();
             assert_eq!(solve_01(&example.input), example.expect_a);
         }
