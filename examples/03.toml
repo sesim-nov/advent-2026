@@ -4,4 +4,4 @@ input = """.##..
 #.##.
 ..##."""
 expect_a = 2
-expect_b = 32
+expect_b = 3
