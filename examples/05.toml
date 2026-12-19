@@ -1,0 +1,3 @@
+input = "[9] [*9] [/2] [1->9] [oct] [bksp]"
+expect_a = 4268
+expect_b = 6
